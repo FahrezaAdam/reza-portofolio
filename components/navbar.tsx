@@ -18,7 +18,10 @@ import {
 import { ScrollProgressBar } from "./motion-primitives";
 import { ThemeToggle } from "./theme-toggle";
 
-export function Navbar() {
+export function Navbar({ cvUrl = CV_URL }: { cvUrl?: string }) {
+  const downloadHref = cvUrl.startsWith("http") && !cvUrl.includes("download=")
+    ? `${cvUrl}${cvUrl.includes("?") ? "&" : "?"}download=CV_Fahreza_Adam_Nuardiansyah.pdf`
+    : cvUrl;
   const [active, setActive] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -160,7 +163,7 @@ export function Navbar() {
 
             <a
               className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant px-3.5 py-1.5 text-xs font-medium text-on-surface-variant transition-colors hover:border-on-surface hover:text-on-surface"
-              href={CV_URL}
+              href={downloadHref}
               download
             >
               <IconDownload className="h-3.5 w-3.5" />
@@ -180,7 +183,7 @@ export function Navbar() {
           <div className="flex items-center gap-1 lg:hidden">
             <a
               className="inline-flex items-center gap-1 rounded-full border border-on-surface px-3 py-1.5 text-[11px] font-semibold text-on-surface transition-colors hover:bg-on-surface hover:text-background"
-              href={CV_URL}
+              href={downloadHref}
               download
             >
               CV

@@ -16,63 +16,15 @@ import {
   IconExpand,
 } from "@/components/icons";
 
-type Project = {
-  id: string;
-  title: string;
-  image: string;
-  alt: string;
-  tags: string[];
-  description: string;
-  sizes: string;
-  contain?: boolean;
-};
-
-const projects: Project[] = [
-  {
-    id: "earthcare",
-    title: "EarthCare",
-    image: "/images/EarthCare.webp",
-    alt: "EarthCare App",
-    tags: ["Mobile", "Cloud"],
-    description:
-      "Mobile application for environmental damage reporting. Architected the database, developed the backend utilizing modern cloud services, and implemented a robust real-time notification system.",
-    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
-  },
-  {
-    id: "aquasync",
-    title: "AquaSync",
-    image: "/images/AquaSync.webp",
-    alt: "AquaSync Dashboard",
-    tags: ["IoT", "Web"],
-    description:
-      "IoT & Web-based automated catfish pond monitoring system. Developed real-time data communications and water quality monitoring algorithms.",
-    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
-  },
-  {
-    id: "berbagi",
-    title: "Berbagi",
-    image: "/images/berbagi.webp",
-    alt: "Berbagi Platform UI",
-    tags: ["Web", "Laravel Blade"],
-    description:
-      "A comprehensive web system for the donation and distribution of used goods. Served as Frontend Developer utilizing Laravel Blade to create an accessible, responsive, and intuitive user interface for donors and administrators.",
-    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
-  },
-  {
-    id: "sipakan",
-    title: "SiPakan",
-    image: "/images/sipakan.webp",
-    alt: "SiPakan Mobile App",
-    tags: ["Mobile", "IoT"],
-    description:
-      "Optimalisasi Sistem Distribusi Pakan dan Monitoring Kesehatan Ternak Ayam Berbasis Digital. Developed a comprehensive mobile dashboard to streamline automated feed distribution and provide real-time digital monitoring for poultry livestock health, including temperature and humidity tracking.",
-    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
-  },
-];
+import { defaultProjects, type ProjectItem as Project } from "@/lib/content";
 
 const layoutId = (project: Project) => `project-image-${project.id}`;
 
-export function ProjectGallery() {
+export function ProjectGallery({
+  projects = defaultProjects,
+}: {
+  projects?: Project[];
+}) {
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const galleryRef = useRef<HTMLDivElement>(null);

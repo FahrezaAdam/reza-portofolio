@@ -62,12 +62,78 @@ export const skillGroups = [
   },
 ];
 
+export type ProjectItem = {
+  id: string;
+  slug?: string;
+  title: string;
+  image: string;
+  alt: string;
+  tags: string[];
+  description: string;
+  sizes: string;
+  contain?: boolean;
+  sort_order?: number;
+};
+
+export const defaultProjects: ProjectItem[] = [
+  {
+    id: "earthcare",
+    slug: "earthcare",
+    title: "EarthCare",
+    image: "/images/EarthCare.webp",
+    alt: "EarthCare App",
+    tags: ["Mobile", "Cloud"],
+    description:
+      "Mobile application for environmental damage reporting. Architected the database, developed the backend utilizing modern cloud services, and implemented a robust real-time notification system.",
+    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
+    sort_order: 1,
+  },
+  {
+    id: "aquasync",
+    slug: "aquasync",
+    title: "AquaSync",
+    image: "/images/AquaSync.webp",
+    alt: "AquaSync Dashboard",
+    tags: ["IoT", "Web"],
+    description:
+      "IoT & Web-based automated catfish pond monitoring system. Developed real-time data communications and water quality monitoring algorithms.",
+    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
+    sort_order: 2,
+  },
+  {
+    id: "berbagi",
+    slug: "berbagi",
+    title: "Berbagi",
+    image: "/images/berbagi.webp",
+    alt: "Berbagi Platform UI",
+    tags: ["Web", "Laravel Blade"],
+    description:
+      "A comprehensive web system for the donation and distribution of used goods. Served as Frontend Developer utilizing Laravel Blade to create an accessible, responsive, and intuitive user interface for donors and administrators.",
+    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
+    sort_order: 3,
+  },
+  {
+    id: "sipakan",
+    slug: "sipakan",
+    title: "SiPakan",
+    image: "/images/sipakan.webp",
+    alt: "SiPakan Mobile App",
+    tags: ["Mobile", "IoT"],
+    description:
+      "Optimalisasi Sistem Distribusi Pakan dan Monitoring Kesehatan Ternak Ayam Berbasis Digital. Developed a comprehensive mobile dashboard to streamline automated feed distribution and provide real-time digital monitoring for poultry livestock health, including temperature and humidity tracking.",
+    sizes: "(max-width: 767px) 86vw, (max-width: 1240px) 50vw, 620px",
+    sort_order: 4,
+  },
+];
+
 export type ExperienceItem = {
+  id?: string;
   title: string;
   org: string;
   period?: string;
   description?: string;
   highlights?: string[];
+  sort_order?: number;
 };
 
 export const experiences: ExperienceItem[] = [

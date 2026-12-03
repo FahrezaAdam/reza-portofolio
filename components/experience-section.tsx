@@ -7,9 +7,16 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
-import { experiences } from "@/lib/content";
+import {
+  experiences as defaultExperiences,
+  type ExperienceItem,
+} from "@/lib/content";
 
-export function ExperienceSection() {
+export function ExperienceSection({
+  experiences = defaultExperiences,
+}: {
+  experiences?: ExperienceItem[];
+}) {
   const timelineRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -53,7 +60,7 @@ export function ExperienceSection() {
           {experiences.map((experience, index) => (
             <motion.article
               className="experience-entry"
-              key={experience.title}
+              key={experience.id ?? experience.title}
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}

@@ -8,12 +8,17 @@ import { ProjectGallery } from "@/components/project-gallery";
 import { RevealInit } from "@/components/reveal";
 import { SectionStepper } from "@/components/section-stepper";
 import { SkillsSection } from "@/components/skills-section";
+import { getPortfolioData } from "@/lib/portfolio-data";
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const { projects, experiences, cvUrl } = await getPortfolioData();
+
   return (
     <>
       <RevealInit />
-      <Navbar />
+      <Navbar cvUrl={cvUrl} />
       <SectionStepper />
 
       <main>
@@ -28,11 +33,11 @@ export default function Home() {
           aria-labelledby="projects-title"
         >
           <div className="editorial-container">
-            <ProjectGallery />
+            <ProjectGallery projects={projects} />
           </div>
         </section>
 
-        <ExperienceSection />
+        <ExperienceSection experiences={experiences} />
       </main>
 
       <ContactFooter />
